@@ -5,86 +5,92 @@
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
   "observacoes": "O aluguel corresponde às três salas em conjunto. O condomínio e o IPTU são controlados separadamente para cada sala.",
+  "unidades": [
+    "Sala 908",
+    "Sala 910",
+    "Sala 912"
+  ],
+  "modalidadeIPTU": "mensal",
   "aluguel": [
     {
-      "referencia": "Janeiro - Salas 01, 02 e 03",
+      "referencia": "Janeiro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Fevereiro - Salas 01, 02 e 03",
+      "referencia": "Fevereiro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Março - Salas 01, 02 e 03",
+      "referencia": "Março - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Abril - Salas 01, 02 e 03",
+      "referencia": "Abril - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Maio - Salas 01, 02 e 03",
+      "referencia": "Maio - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Junho - Salas 01, 02 e 03",
+      "referencia": "Junho - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Julho - Salas 01, 02 e 03",
+      "referencia": "Julho - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Agosto - Salas 01, 02 e 03",
+      "referencia": "Agosto - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Setembro - Salas 01, 02 e 03",
+      "referencia": "Setembro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Outubro - Salas 01, 02 e 03",
+      "referencia": "Outubro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Novembro - Salas 01, 02 e 03",
+      "referencia": "Novembro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Dezembro - Salas 01, 02 e 03",
+      "referencia": "Dezembro - Sala 908, Sala 910, Sala 912",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -93,252 +99,252 @@
   ],
   "condominio": [
     {
-      "referencia": "Sala 01 - Janeiro",
+      "referencia": "Sala 908 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Janeiro",
+      "referencia": "Sala 910 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Janeiro",
+      "referencia": "Sala 912 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Fevereiro",
+      "referencia": "Sala 908 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Fevereiro",
+      "referencia": "Sala 910 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Fevereiro",
+      "referencia": "Sala 912 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Março",
+      "referencia": "Sala 908 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Março",
+      "referencia": "Sala 910 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Março",
+      "referencia": "Sala 912 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Abril",
+      "referencia": "Sala 908 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Abril",
+      "referencia": "Sala 910 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Abril",
+      "referencia": "Sala 912 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Maio",
+      "referencia": "Sala 908 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Maio",
+      "referencia": "Sala 910 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Maio",
+      "referencia": "Sala 912 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Junho",
+      "referencia": "Sala 908 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Junho",
+      "referencia": "Sala 910 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Junho",
+      "referencia": "Sala 912 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Julho",
+      "referencia": "Sala 908 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Julho",
+      "referencia": "Sala 910 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Julho",
+      "referencia": "Sala 912 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Agosto",
+      "referencia": "Sala 908 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Agosto",
+      "referencia": "Sala 910 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Agosto",
+      "referencia": "Sala 912 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Setembro",
+      "referencia": "Sala 908 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Setembro",
+      "referencia": "Sala 910 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Setembro",
+      "referencia": "Sala 912 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Outubro",
+      "referencia": "Sala 908 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Outubro",
+      "referencia": "Sala 910 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Outubro",
+      "referencia": "Sala 912 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Novembro",
+      "referencia": "Sala 908 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Novembro",
+      "referencia": "Sala 910 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Novembro",
+      "referencia": "Sala 912 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Dezembro",
+      "referencia": "Sala 908 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Dezembro",
+      "referencia": "Sala 910 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Dezembro",
+      "referencia": "Sala 912 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -347,252 +353,252 @@
   ],
   "iptu": [
     {
-      "referencia": "Sala 01 - Janeiro",
+      "referencia": "Sala 908 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Janeiro",
+      "referencia": "Sala 910 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Janeiro",
+      "referencia": "Sala 912 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Fevereiro",
+      "referencia": "Sala 908 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Fevereiro",
+      "referencia": "Sala 910 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Fevereiro",
+      "referencia": "Sala 912 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Março",
+      "referencia": "Sala 908 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Março",
+      "referencia": "Sala 910 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Março",
+      "referencia": "Sala 912 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Abril",
+      "referencia": "Sala 908 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Abril",
+      "referencia": "Sala 910 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Abril",
+      "referencia": "Sala 912 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Maio",
+      "referencia": "Sala 908 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Maio",
+      "referencia": "Sala 910 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Maio",
+      "referencia": "Sala 912 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Junho",
+      "referencia": "Sala 908 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Junho",
+      "referencia": "Sala 910 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Junho",
+      "referencia": "Sala 912 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Julho",
+      "referencia": "Sala 908 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Julho",
+      "referencia": "Sala 910 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Julho",
+      "referencia": "Sala 912 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Agosto",
+      "referencia": "Sala 908 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Agosto",
+      "referencia": "Sala 910 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Agosto",
+      "referencia": "Sala 912 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Setembro",
+      "referencia": "Sala 908 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Setembro",
+      "referencia": "Sala 910 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Setembro",
+      "referencia": "Sala 912 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Outubro",
+      "referencia": "Sala 908 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Outubro",
+      "referencia": "Sala 910 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Outubro",
+      "referencia": "Sala 912 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Novembro",
+      "referencia": "Sala 908 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Novembro",
+      "referencia": "Sala 910 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Novembro",
+      "referencia": "Sala 912 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 01 - Dezembro",
+      "referencia": "Sala 908 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 02 - Dezembro",
+      "referencia": "Sala 910 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Sala 03 - Dezembro",
+      "referencia": "Sala 912 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",

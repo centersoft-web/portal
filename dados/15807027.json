@@ -5,86 +5,90 @@
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
   "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "unidades": [
+    "Sala 807"
+  ],
+  "modalidadeIPTU": "mensal",
   "aluguel": [
     {
-      "referencia": "Janeiro",
+      "referencia": "Janeiro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Fevereiro",
+      "referencia": "Fevereiro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Março",
+      "referencia": "Março - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Abril",
+      "referencia": "Abril - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Maio",
+      "referencia": "Maio - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Junho",
+      "referencia": "Junho - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Julho",
+      "referencia": "Julho - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Agosto",
+      "referencia": "Agosto - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Setembro",
+      "referencia": "Setembro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Outubro",
+      "referencia": "Outubro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Novembro",
+      "referencia": "Novembro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Dezembro",
+      "referencia": "Dezembro - Sala 807",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -93,84 +97,84 @@
   ],
   "condominio": [
     {
-      "referencia": "Janeiro",
+      "referencia": "Sala 807 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Fevereiro",
+      "referencia": "Sala 807 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Março",
+      "referencia": "Sala 807 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Abril",
+      "referencia": "Sala 807 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Maio",
+      "referencia": "Sala 807 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Junho",
+      "referencia": "Sala 807 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Julho",
+      "referencia": "Sala 807 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Agosto",
+      "referencia": "Sala 807 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Setembro",
+      "referencia": "Sala 807 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Outubro",
+      "referencia": "Sala 807 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Novembro",
+      "referencia": "Sala 807 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Dezembro",
+      "referencia": "Sala 807 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -179,84 +183,84 @@
   ],
   "iptu": [
     {
-      "referencia": "Parcela 1/12",
+      "referencia": "Sala 807 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 2/12",
+      "referencia": "Sala 807 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 3/12",
+      "referencia": "Sala 807 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 4/12",
+      "referencia": "Sala 807 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 5/12",
+      "referencia": "Sala 807 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 6/12",
+      "referencia": "Sala 807 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 7/12",
+      "referencia": "Sala 807 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 8/12",
+      "referencia": "Sala 807 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 9/12",
+      "referencia": "Sala 807 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 10/12",
+      "referencia": "Sala 807 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 11/12",
+      "referencia": "Sala 807 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Parcela 12/12",
+      "referencia": "Sala 807 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",

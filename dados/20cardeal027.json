@@ -1,0 +1,270 @@
+{
+  "nome": "LOCATÁRIO(a): VST TRANSPORTES E VIAGENS LTDA",
+  "imovel": "Armazem Cardeal Arcoverde",
+  "ano": 2027,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "",
+  "observacoes": "ESSA UNIDADE NÃO POSSUI CONDOMINIO.",
+  "unidades": [
+    "Armazem Cardeal Arcoverde"
+  ],
+  "modalidadeIPTU": "mensal",
+  "aluguel": [
+    {
+      "referencia": "Janeiro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro - Armazem Cardeal Arcoverde",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "condominio": [
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "iptu": [
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Armazem Cardeal Arcoverde - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ]
+}

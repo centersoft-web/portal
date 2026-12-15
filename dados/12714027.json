@@ -5,86 +5,90 @@
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
   "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "unidades": [
+    "Sala 714"
+  ],
+  "modalidadeIPTU": "cota-unica",
   "aluguel": [
     {
-      "referencia": "Janeiro",
+      "referencia": "Janeiro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Fevereiro",
+      "referencia": "Fevereiro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Março",
+      "referencia": "Março - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Abril",
+      "referencia": "Abril - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Maio",
+      "referencia": "Maio - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Junho",
+      "referencia": "Junho - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Julho",
+      "referencia": "Julho - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Agosto",
+      "referencia": "Agosto - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Setembro",
+      "referencia": "Setembro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Outubro",
+      "referencia": "Outubro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Novembro",
+      "referencia": "Novembro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Dezembro",
+      "referencia": "Dezembro - Sala 714",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -93,84 +97,84 @@
   ],
   "condominio": [
     {
-      "referencia": "Janeiro",
+      "referencia": "Sala 714 - Janeiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Fevereiro",
+      "referencia": "Sala 714 - Fevereiro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Março",
+      "referencia": "Sala 714 - Março",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Abril",
+      "referencia": "Sala 714 - Abril",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Maio",
+      "referencia": "Sala 714 - Maio",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Junho",
+      "referencia": "Sala 714 - Junho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Julho",
+      "referencia": "Sala 714 - Julho",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Agosto",
+      "referencia": "Sala 714 - Agosto",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Setembro",
+      "referencia": "Sala 714 - Setembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Outubro",
+      "referencia": "Sala 714 - Outubro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Novembro",
+      "referencia": "Sala 714 - Novembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
       "status": "Pendente"
     },
     {
-      "referencia": "Dezembro",
+      "referencia": "Sala 714 - Dezembro",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
@@ -179,7 +183,7 @@
   ],
   "iptu": [
     {
-      "referencia": "Cota única",
+      "referencia": "Sala 714 - Cota única",
       "valor": 0,
       "vencimento": "",
       "dataPagamento": "",
