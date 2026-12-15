@@ -308,6 +308,28 @@
             text-align: center;
         }
 
+        .resumo-total {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .resumo-total strong,
+        .total-consolidado {
+            padding: 11px 15px;
+            color: var(--azul);
+            background: #f7f9fc;
+            border: 1px solid var(--linha);
+            border-radius: 9px;
+        }
+
+        .total-consolidado {
+            margin-top: 16px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            text-align: right;
+        }
+
         @media (max-width: 850px) {
             .grade {
                 grid-template-columns: 1fr 1fr;
@@ -355,7 +377,7 @@
             <p class="aviso">
                 <strong>Identificador:</strong>
                 use letras sem acento, números, hífen ou sublinhado.
-                Não digite <strong>.json</strong>.
+                Não digite <strong>.json</strong> nem <strong>.enc.json</strong>.
                 Os valores podem ser informados com vírgula ou ponto.
             </p>
 
@@ -363,13 +385,13 @@
 
                 <div class="campo-duplo">
                     <label for="arquivo">
-                        Abrir um JSON existente
+                        Abrir um JSON existente ou criptografado
                     </label>
 
                     <input
                         id="arquivo"
                         type="file"
-                        accept=".json,application/json"
+                        accept=".json,.enc.json,application/json"
                     >
                 </div>
 
@@ -400,7 +422,7 @@
                         class="botao botao-verde"
                         type="button"
                     >
-                        Baixar JSON
+                        Baixar JSON criptografado
                     </button>
                 </div>
 
@@ -586,6 +608,14 @@ Sala 03</textarea>
                 class="secao"
             ></div>
 
+            <div
+                id="totalConsolidado"
+                class="total-consolidado"
+                aria-live="polite"
+            >
+                TOTAL GERAL: R$ 0,00
+            </div>
+
         </section>
 
     </main>
@@ -651,9 +681,10 @@ Sala 03</textarea>
             return {
                 referencia: "",
                 valor: 0,
+                irFonte: 0,
                 vencimento: "",
                 dataPagamento: "",
-                status: "Pendente"
+                status: "Não lançado"
             };
         }
 
@@ -661,9 +692,10 @@ Sala 03</textarea>
             return {
                 referencia: referencia,
                 valor: 0,
+                irFonte: 0,
                 vencimento: "",
                 dataPagamento: "",
-                status: "Pendente"
+                status: "Não lançado"
             };
         }
 
@@ -743,6 +775,202 @@ Sala 03</textarea>
             );
         }
 
+        function aplicarMascaraData(valor) {
+            const numeros = String(valor ?? "")
+                .replace(/\D/g, "")
+                .slice(0, 8);
+            if (numeros.length <= 2) return numeros;
+            if (numeros.length <= 4) {
+                return numeros.slice(0, 2) + "/" + numeros.slice(2);
+            }
+            return numeros.slice(0, 2) + "/" +
+                numeros.slice(2, 4) + "/" + numeros.slice(4);
+        }
+
+        function bytesParaBase64(bytes) {
+            let binario = "";
+            const tamanhoBloco = 0x8000;
+            for (let inicio = 0; inicio < bytes.length; inicio += tamanhoBloco) {
+                binario += String.fromCharCode(
+                    ...bytes.subarray(inicio, inicio + tamanhoBloco)
+                );
+            }
+            return btoa(binario);
+        }
+
+        function base64ParaBytes(base64) {
+            const binario = atob(base64);
+            return Uint8Array.from(
+                binario,
+                caractere => caractere.charCodeAt(0)
+            );
+        }
+
+        async function derivarChave(senha, salt, iteracoes, uso) {
+            const material = await crypto.subtle.importKey(
+                "raw",
+                new TextEncoder().encode(senha),
+                "PBKDF2",
+                false,
+                ["deriveKey"]
+            );
+            return crypto.subtle.deriveKey(
+                {
+                    name: "PBKDF2",
+                    salt,
+                    iterations: iteracoes,
+                    hash: "SHA-256"
+                },
+                material,
+                { name: "AES-GCM", length: 256 },
+                false,
+                [uso]
+            );
+        }
+
+        async function criptografarJSON(conteudo, senha) {
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const iteracoes = 250000;
+            const chave = await derivarChave(
+                senha,
+                salt,
+                iteracoes,
+                "encrypt"
+            );
+            const texto = JSON.stringify(conteudo);
+            const cifrado = await crypto.subtle.encrypt(
+                { name: "AES-GCM", iv },
+                chave,
+                new TextEncoder().encode(texto)
+            );
+            return {
+                versao: 1,
+                algoritmo: "AES-GCM",
+                derivacao: "PBKDF2-SHA-256",
+                iteracoes,
+                salt: bytesParaBase64(salt),
+                iv: bytesParaBase64(iv),
+                conteudo: bytesParaBase64(new Uint8Array(cifrado))
+            };
+        }
+
+        async function descriptografarJSON(pacote, senha) {
+            if (
+                !pacote ||
+                pacote.versao !== 1 ||
+                pacote.algoritmo !== "AES-GCM" ||
+                pacote.derivacao !== "PBKDF2-SHA-256" ||
+                !pacote.salt ||
+                !pacote.iv ||
+                !pacote.conteudo
+            ) {
+                throw new Error("Formato criptografado inválido.");
+            }
+            const salt = base64ParaBytes(pacote.salt);
+            const iv = base64ParaBytes(pacote.iv);
+            const chave = await derivarChave(
+                senha,
+                salt,
+                Number(pacote.iteracoes),
+                "decrypt"
+            );
+            const aberto = await crypto.subtle.decrypt(
+                { name: "AES-GCM", iv },
+                chave,
+                base64ParaBytes(pacote.conteudo)
+            );
+            return JSON.parse(new TextDecoder().decode(aberto));
+        }
+
+        function pacoteCriptografado(conteudo) {
+            return Boolean(
+                conteudo &&
+                conteudo.versao === 1 &&
+                conteudo.algoritmo === "AES-GCM" &&
+                conteudo.conteudo
+            );
+        }
+
+        async function abrirConteudoJSON(conteudo) {
+            if (!pacoteCriptografado(conteudo)) {
+                return conteudo;
+            }
+            const senha = window.prompt(
+                "Digite a senha deste inquilino para abrir os dados:"
+            );
+            if (senha === null) {
+                throw new Error("Abertura cancelada.");
+            }
+            if (!senha) {
+                throw new Error("A senha não pode ficar vazia.");
+            }
+            try {
+                return await descriptografarJSON(conteudo, senha);
+            }
+            catch (erro) {
+                throw new Error("Senha incorreta ou arquivo inválido.");
+            }
+        }
+
+        function baixarArquivoJSON(conteudo, nomeArquivo) {
+            const textoJSON = JSON.stringify(conteudo, null, 2);
+            const arquivo = new Blob(
+                [textoJSON],
+                { type: "application/json;charset=utf-8" }
+            );
+            const enderecoTemporario = URL.createObjectURL(arquivo);
+            const link = document.createElement("a");
+            link.href = enderecoTemporario;
+            link.download = nomeArquivo;
+            link.style.display = "none";
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => {
+                URL.revokeObjectURL(enderecoTemporario);
+                link.remove();
+            }, 1500);
+        }
+
+        function calcularTotalGrupo(grupo) {
+            return (dados[grupo] || []).reduce(
+                (total, lancamento) => {
+                    const valor =
+                        converterValor(lancamento.valor);
+                    const irFonte =
+                        grupo === "aluguel"
+                            ? converterValor(
+                                lancamento.irFonte || 0
+                            )
+                            : 0;
+                    return total + valor - irFonte;
+                },
+                0
+            );
+        }
+
+        function calcularTotalCadastro() {
+            return grupos.reduce(
+                (total, grupo) =>
+                    total + calcularTotalGrupo(grupo),
+                0
+            );
+        }
+
+        function atualizarTotalConsolidado() {
+            const painel =
+                document.getElementById(
+                    "totalConsolidado"
+                );
+            if (painel) {
+                painel.textContent =
+                    "TOTAL GERAL: R$ " +
+                    formatarValorParaCampo(
+                        calcularTotalCadastro()
+                    );
+            }
+        }
+
         function obterUnidadesInformadas() {
             return elemento("#unidades")
                 .value
@@ -816,7 +1044,8 @@ Sala 03</textarea>
 
         function criarOpcoesStatus(statusAtual) {
             const statusDisponiveis = [
-                "Pago",
+                "Não lançado",
+		"Pago",
                 "Pendente",
                 "A vencer",
                 "Atrasado"
@@ -845,11 +1074,38 @@ Sala 03</textarea>
             const lancamentos =
                 dados[grupo] || [];
 
+            const mostrarIR = grupo === "aluguel";
+            const totalGrupo = calcularTotalGrupo(grupo);
+
+            const colunaIRCabecalho = mostrarIR
+                ? `
+                    <th class="coluna-valor">
+                        IR na Fonte
+                    </th>
+                `
+                : "";
+
             const linhas = lancamentos
                 .map((lancamento, indice) => {
+                    const campoIR = mostrarIR
+                        ? `
+                            <td>
+                                <input
+                                    class="campo-irfonte"
+                                    type="text"
+                                    inputmode="decimal"
+                                    value="${lancamento.irFonte
+                                        ? protegerHTML(formatarValorParaCampo(lancamento.irFonte))
+                                        : ""}"
+                                    placeholder="0,00"
+                                    aria-label="IR na Fonte"
+                                >
+                            </td>
+                        `
+                        : "";
+
                     return `
                         <tr data-indice="${indice}">
-
                             <td>
                                 <input
                                     class="campo-referencia"
@@ -860,21 +1116,18 @@ Sala 03</textarea>
                                     placeholder="Referência"
                                 >
                             </td>
-
                             <td>
                                 <input
                                     class="campo-valor"
                                     type="text"
                                     inputmode="decimal"
-                                    value="${protegerHTML(
-                                        formatarValorParaCampo(
-                                            lancamento.valor
-                                        )
-                                    )}"
+                                    value="${lancamento.valor
+                                        ? protegerHTML(formatarValorParaCampo(lancamento.valor))
+                                        : ""}"
                                     placeholder="0,00"
                                 >
                             </td>
-
+                            ${campoIR}
                             <td>
                                 <input
                                     class="campo-vencimento"
@@ -885,7 +1138,6 @@ Sala 03</textarea>
                                     placeholder="dd/mm/aaaa"
                                 >
                             </td>
-
                             <td>
                                 <input
                                     class="campo-pagamento"
@@ -896,7 +1148,6 @@ Sala 03</textarea>
                                     placeholder="dd/mm/aaaa"
                                 >
                             </td>
-
                             <td>
                                 <select class="campo-status">
                                     ${criarOpcoesStatus(
@@ -904,7 +1155,6 @@ Sala 03</textarea>
                                     )}
                                 </select>
                             </td>
-
                             <td class="coluna-acao">
                                 <button
                                     class="botao-excluir"
@@ -913,17 +1163,17 @@ Sala 03</textarea>
                                     Excluir
                                 </button>
                             </td>
-
                         </tr>
                     `;
                 })
                 .join("");
 
+            const totalColunas = mostrarIR ? 7 : 6;
             const conteudoTabela = linhas || `
                 <tr>
                     <td
                         class="sem-lancamentos"
-                        colspan="6"
+                        colspan="${totalColunas}"
                     >
                         Nenhum lançamento cadastrado.
                         Clique em “Adicionar lançamento”.
@@ -933,110 +1183,111 @@ Sala 03</textarea>
 
             area.innerHTML = `
                 <div class="cabecalho-secao">
-
                     <div>
                         <h2>${nomeDoGrupo(grupo)}</h2>
-
                         <div class="quantidade">
                             ${lancamentos.length}
                             lançamento(s)
                         </div>
                     </div>
-
                     <button
                         class="botao adicionar-lancamento"
                         type="button"
                     >
                         Adicionar lançamento
                     </button>
-
                 </div>
-
                 <div class="rolagem-tabela">
-
                     <table>
-
                         <thead>
                             <tr>
                                 <th class="coluna-referencia">
                                     Referência
                                 </th>
-
                                 <th class="coluna-valor">
                                     Valor
                                 </th>
-
+                                ${colunaIRCabecalho}
                                 <th class="coluna-data">
                                     Vencimento
                                 </th>
-
                                 <th class="coluna-data">
                                     Pagamento
                                 </th>
-
                                 <th class="coluna-status">
                                     Situação
                                 </th>
-
                                 <th class="coluna-acao">
                                     Ação
                                 </th>
                             </tr>
                         </thead>
-
                         <tbody>
                             ${conteudoTabela}
                         </tbody>
-
                     </table>
-
+                </div>
+                <div class="resumo-total">
+                    <strong>
+                        Total ${nomeDoGrupo(grupo)}:
+                        R$ ${formatarValorParaCampo(totalGrupo)}
+                    </strong>
                 </div>
             `;
 
             area
-                .querySelector(
-                    ".adicionar-lancamento"
-                )
-                .addEventListener(
-                    "click",
-                    () => {
+                .querySelector(".adicionar-lancamento")
+                .addEventListener("click", () => {
+                    capturarGrupo(grupo);
+                    dados[grupo].push(
+                        criarLancamentoVazio()
+                    );
+                    renderizarGrupo(grupo);
+                    atualizarTotalConsolidado();
+                });
+
+            area
+                .querySelectorAll(".botao-excluir")
+                .forEach(botao => {
+                    botao.addEventListener("click", evento => {
                         capturarGrupo(grupo);
-
-                        dados[grupo].push(
-                            criarLancamentoVazio()
-                        );
-
+                        const linha =
+                            evento.target.closest("tr");
+                        const indice =
+                            Number(linha.dataset.indice);
+                        dados[grupo].splice(indice, 1);
                         renderizarGrupo(grupo);
-                    }
-                );
+                        atualizarTotalConsolidado();
+                    });
+                });
 
             area
                 .querySelectorAll(
-                    ".botao-excluir"
+                    ".campo-valor, .campo-irfonte"
                 )
-                .forEach(botao => {
-                    botao.addEventListener(
-                        "click",
-                        evento => {
-                            capturarGrupo(grupo);
-
-                            const linha =
-                                evento.target.closest("tr");
-
-                            const indice =
-                                Number(
-                                    linha.dataset.indice
-                                );
-
-                            dados[grupo].splice(
-                                indice,
-                                1
+                .forEach(campo => {
+                    campo.addEventListener("input", () => {
+                        capturarGrupo(grupo);
+                        const resumo = area.querySelector(
+                            ".resumo-total strong"
+                        );
+                        resumo.textContent =
+                            "Total " + nomeDoGrupo(grupo) +
+                            ": R$ " +
+                            formatarValorParaCampo(
+                                calcularTotalGrupo(grupo)
                             );
-
-                            renderizarGrupo(grupo);
-                        }
-                    );
+                        atualizarTotalConsolidado();
+                    });
                 });
+
+            area.querySelectorAll(
+                ".campo-vencimento, .campo-pagamento"
+            ).forEach(campo => {
+                campo.addEventListener("input", () => {
+                    campo.value = aplicarMascaraData(campo.value);
+                });
+            });
         }
 
         function capturarGrupo(grupo) {
@@ -1047,6 +1298,9 @@ Sala 03</textarea>
             ];
 
             dados[grupo] = linhas.map(linha => {
+                const campoIR =
+                    linha.querySelector(".campo-irfonte");
+
                 return {
                     referencia:
                         linha
@@ -1055,7 +1309,6 @@ Sala 03</textarea>
                             )
                             .value
                             .trim(),
-
                     valor:
                         converterValor(
                             linha
@@ -1064,7 +1317,10 @@ Sala 03</textarea>
                                 )
                                 .value
                         ),
-
+                    irFonte:
+                        campoIR
+                            ? converterValor(campoIR.value)
+                            : 0,
                     vencimento:
                         linha
                             .querySelector(
@@ -1072,7 +1328,6 @@ Sala 03</textarea>
                             )
                             .value
                             .trim(),
-
                     dataPagamento:
                         linha
                             .querySelector(
@@ -1080,7 +1335,6 @@ Sala 03</textarea>
                             )
                             .value
                             .trim(),
-
                     status:
                         linha
                             .querySelector(
@@ -1166,10 +1420,12 @@ Sala 03</textarea>
                 dados.modalidadeIPTU || "mensal";
 
             grupos.forEach(renderizarGrupo);
+            atualizarTotalConsolidado();
         }
 
         function limparNomeDoArquivo(nomeArquivo) {
             return nomeArquivo
+                .replace(/\.enc\.json$/i, "")
                 .replace(/\.json$/i, "")
                 .normalize("NFD")
                 .replace(/[\u0300-\u036f]/g, "")
@@ -1179,29 +1435,23 @@ Sala 03</textarea>
         elemento("#arquivo").addEventListener(
             "change",
             async () => {
-                const arquivo =
-                    elemento("#arquivo").files[0];
-
+                const arquivo = elemento("#arquivo").files[0];
                 if (!arquivo) {
                     return;
                 }
-
                 try {
-                    const texto =
-                        await arquivo.text();
-
-                    const conteudo =
-                        JSON.parse(texto);
-
+                    const texto = await arquivo.text();
+                    const conteudoLido = JSON.parse(texto);
+                    const conteudo = await abrirConteudoJSON(
+                        conteudoLido
+                    );
                     preencherFormulario(conteudo);
-
                     elemento("#identificador").value =
-                        limparNomeDoArquivo(
-                            arquivo.name
-                        );
-
+                        limparNomeDoArquivo(arquivo.name);
                     mostrarMensagem(
-                        "Arquivo aberto com sucesso."
+                        pacoteCriptografado(conteudoLido)
+                            ? "Arquivo criptografado aberto com sucesso."
+                            : "Arquivo aberto com sucesso."
                     );
                 }
                 catch (erro) {
@@ -1303,6 +1553,7 @@ Sala 03</textarea>
                 }
 
                 grupos.forEach(renderizarGrupo);
+                atualizarTotalConsolidado();
 
                 mostrarMensagem(
                     "As relações do ano foram geradas."
@@ -1312,101 +1563,95 @@ Sala 03</textarea>
 
         elemento("#baixarJSON").addEventListener(
             "click",
-            () => {
-                const conteudo =
-                    capturarFormulario();
+            async () => {
+                const conteudo = capturarFormulario();
+                const identificador = elemento("#identificador")
+                    .value
+                    .trim()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
 
-                const identificador =
-                    elemento("#identificador")
-                        .value
-                        .trim()
-                        .normalize("NFD")
-                        .replace(
-                            /[\u0300-\u036f]/g,
-                            ""
-                        );
-
-                if (
-                    !/^[A-Za-z0-9_-]+$/.test(
-                        identificador
-                    )
-                ) {
+                if (!/^[A-Za-z0-9_-]+$/.test(identificador)) {
                     mostrarMensagem(
                         "Identificador inválido. " +
                         "Exemplo: empresa-salas-01-02-03",
                         false
                     );
-
                     return;
                 }
-
                 if (!conteudo.nome) {
                     mostrarMensagem(
                         "Preencha o nome do inquilino ou da empresa.",
                         false
                     );
-
                     return;
                 }
-
                 if (!conteudo.imovel) {
                     mostrarMensagem(
                         "Preencha a descrição geral do imóvel.",
                         false
                     );
-
+                    return;
+                }
+                if (!window.crypto || !window.crypto.subtle) {
+                    mostrarMensagem(
+                        "A criptografia não está disponível neste navegador ou contexto.",
+                        false
+                    );
                     return;
                 }
 
-                const textoJSON =
-                    JSON.stringify(
+                const senha = window.prompt(
+                    "Crie uma senha exclusiva para este inquilino. " +
+                    "Use pelo menos 8 caracteres:"
+                );
+                if (senha === null) {
+                    mostrarMensagem("Download cancelado.", false);
+                    return;
+                }
+                if (senha.length < 8) {
+                    mostrarMensagem(
+                        "A senha deve ter pelo menos 8 caracteres.",
+                        false
+                    );
+                    return;
+                }
+                const confirmacao = window.prompt(
+                    "Digite novamente a senha para confirmar:"
+                );
+                if (confirmacao === null) {
+                    mostrarMensagem("Download cancelado.", false);
+                    return;
+                }
+                if (senha !== confirmacao) {
+                    mostrarMensagem(
+                        "As senhas não coincidem. Nada foi baixado.",
+                        false
+                    );
+                    return;
+                }
+
+                try {
+                    const pacote = await criptografarJSON(
                         conteudo,
-                        null,
-                        2
+                        senha
                     );
-
-                const arquivo =
-                    new Blob(
-                        [textoJSON],
-                        {
-                            type:
-                                "application/json;charset=utf-8"
-                        }
+                    baixarArquivoJSON(
+                        pacote,
+                        identificador + ".enc.json"
                     );
-
-                const enderecoTemporario =
-                    URL.createObjectURL(arquivo);
-
-                const link =
-                    document.createElement("a");
-
-                link.href =
-                    enderecoTemporario;
-
-                link.download =
-                    identificador + ".json";
-
-                link.style.display =
-                    "none";
-
-                document.body.appendChild(link);
-
-                link.click();
-
-                setTimeout(
-                    () => {
-                        URL.revokeObjectURL(
-                            enderecoTemporario
-                        );
-
-                        link.remove();
-                    },
-                    1500
-                );
-
-                mostrarMensagem(
-                    "JSON gerado. Verifique a pasta Downloads."
-                );
+                    mostrarMensagem(
+                        "JSON criptografado gerado. " +
+                        "Guarde a senha em local seguro."
+                    );
+                }
+                catch (erro) {
+                    mostrarMensagem(
+                        "Não foi possível criptografar o JSON: " +
+                        erro.message,
+                        false
+                    );
+                }
             }
         );
 
@@ -1442,9 +1687,61 @@ Sala 03</textarea>
                 );
             });
 
+        elemento("#ultimaAtualizacao").addEventListener(
+            "input",
+            evento => {
+                evento.target.value = aplicarMascaraData(
+                    evento.target.value
+                );
+            }
+        );
+
+        async function carregarDadosPeloLink() {
+            const parametros = new URLSearchParams(location.search);
+            const identificador = parametros.get("id");
+            if (!identificador) {
+                return;
+            }
+            if (!/^[A-Za-z0-9_-]+$/.test(identificador)) {
+                mostrarMensagem(
+                    "Identificador inválido no link.",
+                    false
+                );
+                return;
+            }
+            try {
+                const resposta = await fetch(
+                    "dados/" +
+                    encodeURIComponent(identificador) +
+                    ".enc.json",
+                    { cache: "no-store" }
+                );
+                if (!resposta.ok) {
+                    throw new Error(
+                        "arquivo não encontrado em /dados."
+                    );
+                }
+                const pacote = await resposta.json();
+                const conteudo = await abrirConteudoJSON(pacote);
+                preencherFormulario(conteudo);
+                elemento("#identificador").value = identificador;
+                mostrarMensagem(
+                    "Dados criptografados abertos com sucesso."
+                );
+            }
+            catch (erro) {
+                mostrarMensagem(
+                    "Não foi possível abrir os dados do link: " +
+                    erro.message,
+                    false
+                );
+            }
+        }
+
         preencherFormulario(
             criarCadastroVazio()
         );
+        carregarDadosPeloLink();
     </script>
 
 </body>
