@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portal do Inquilino</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <p class="eyebrow">Área de acompanhamento</p>
+        <h1>Portal do Inquilino</h1>
+      </div>
+      <button id="imprimir" class="btn btn-light" type="button">Imprimir / Salvar em PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="estado" class="panel estado" aria-live="polite">Carregando informações...</section>
+
+    <div id="portal" hidden>
+      <section class="panel perfil">
+        <div>
+          <p class="eyebrow">Inquilino</p>
+          <h2 id="nome"></h2>
+          <p id="imovel" class="muted"></p>
+        </div>
+        <dl class="metadados">
+          <div><dt>Ano</dt><dd id="ano"></dd></div>
+          <div><dt>Contrato</dt><dd id="contrato"></dd></div>
+          <div><dt>Atualização</dt><dd id="atualizacao"></dd></div>
+        </dl>
+      </section>
+
+      <section class="cards" aria-label="Resumo anual">
+        <article class="card"><span>Aluguel pago</span><strong id="total-aluguel">R$ 0,00</strong></article>
+        <article class="card"><span>Condomínio pago</span><strong id="total-condominio">R$ 0,00</strong></article>
+        <article class="card"><span>IPTU pago</span><strong id="total-iptu">R$ 0,00</strong></article>
+        <article class="card destaque"><span>Total geral pago</span><strong id="total-geral">R$ 0,00</strong></article>
+        <article class="card alerta"><span>Pendências</span><strong id="pendencias">0</strong></article>
+      </section>
+
+      <section id="secao-aluguel" class="panel tabela-bloco"></section>
+      <section id="secao-condominio" class="panel tabela-bloco"></section>
+      <section id="secao-iptu" class="panel tabela-bloco"></section>
+
+      <section class="panel observacoes">
+        <h2>Observações</h2>
+        <p id="observacoes">Nenhuma observação registrada.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap rodape">Documento informativo. Em caso de divergência, entre em contato com o responsável pelo imóvel.</footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
