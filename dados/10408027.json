@@ -1,17 +1,17 @@
 {
-  "nome": "Nome do inquilino",
-  "imovel": "Identificação do imóvel",
+  "nome": "CLÍNICA PARLLARE DE FONOAUDIOLOGIA",
+  "imovel": "Osasco Office - Sala 408",
   "ano": 2027,
   "contrato": "Ativo",
-  "ultimaAtualizacao": "",
+  "ultimaAtualizacao": "15/12/2027",
   "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
   "aluguel": [
     {
       "referencia": "Janeiro",
-      "valor": 1400,00
-      "vencimento": "10/01/2027",
-      "dataPagamento": "10/01/2027",
-      "status": "Pago"
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
     },
     {
       "referencia": "Fevereiro",
