@@ -1,6 +1,6 @@
 {
   "nome": "CLÍNICA PARLLARE DE FONOAUDIOLOGIA",
-  "imovel": "Osasco Office - sala 408",
+  "imovel": "Osasco Office  - Sala 408",
   "ano": 2027,
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
@@ -12,182 +12,207 @@
   "aluguel": [
     {
       "referencia": "Janeiro - Sala 408",
-      "valor": 0,
-      "vencimento": "",
+      "valor": 1400,
+      "irFonte": 0,
+      "vencimento": "10/01/2027",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "A vencer"
     },
     {
       "referencia": "Fevereiro - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Março - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Abril - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Maio - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Junho - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Julho - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Agosto - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Setembro - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Outubro - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Novembro - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Dezembro - Sala 408",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "condominio": [
     {
       "referencia": "Sala 408 - Janeiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Fevereiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Março",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Abril",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Maio",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Junho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Julho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Agosto",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Setembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Outubro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Novembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 408 - Dezembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "iptu": [
     {
       "referencia": "Sala 408 - Cota única",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ]
 }

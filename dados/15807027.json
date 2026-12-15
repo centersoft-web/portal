@@ -4,7 +4,7 @@
   "ano": 2027,
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
-  "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "observacoes": "",
   "unidades": [
     "Sala 807"
   ],
@@ -12,259 +12,295 @@
   "aluguel": [
     {
       "referencia": "Janeiro - Sala 807",
-      "valor": 0,
-      "vencimento": "",
+      "valor": 1350,
+      "irFonte": 0,
+      "vencimento": "15/01/2027",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "A vencer"
     },
     {
       "referencia": "Fevereiro - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Março - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Abril - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Maio - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Junho - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Julho - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Agosto - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Setembro - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Outubro - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Novembro - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Dezembro - Sala 807",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "condominio": [
     {
       "referencia": "Sala 807 - Janeiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Fevereiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Março",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Abril",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Maio",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Junho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Julho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Agosto",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Setembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Outubro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Novembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Dezembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "iptu": [
     {
       "referencia": "Sala 807 - Janeiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Fevereiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Março",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Abril",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Maio",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Junho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Julho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Agosto",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Setembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Outubro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Novembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 807 - Dezembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ]
 }

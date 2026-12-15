@@ -1,10 +1,10 @@
 {
   "nome": "TATIANE MACEDO DE SANTANA",
-  "imovel": "Osasco Office",
+  "imovel": "Osasco Office - Sala 714",
   "ano": 2027,
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
-  "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "observacoes": "",
   "unidades": [
     "Sala 714"
   ],
@@ -12,182 +12,207 @@
   "aluguel": [
     {
       "referencia": "Janeiro - Sala 714",
-      "valor": 0,
-      "vencimento": "",
+      "valor": 1501,
+      "irFonte": 0,
+      "vencimento": "12/01/2027",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "A vencer"
     },
     {
       "referencia": "Fevereiro - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Março - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Abril - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Maio - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Junho - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Julho - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Agosto - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Setembro - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Outubro - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Novembro - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Dezembro - Sala 714",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "condominio": [
     {
       "referencia": "Sala 714 - Janeiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Fevereiro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Março",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Abril",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Maio",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Junho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Julho",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Agosto",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Setembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Outubro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Novembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     },
     {
       "referencia": "Sala 714 - Dezembro",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ],
   "iptu": [
     {
       "referencia": "Sala 714 - Cota única",
       "valor": 0,
+      "irFonte": 0,
       "vencimento": "",
       "dataPagamento": "",
-      "status": "Pendente"
+      "status": "Não lançado"
     }
   ]
 }

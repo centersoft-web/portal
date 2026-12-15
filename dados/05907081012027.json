@@ -1,10 +1,10 @@
 {
   "nome": "DONE SOLUTIONS LTDA",
-  "imovel": "Osasco Office - Salas 908, 910 e 912",
+  "imovel": "Osasco Office - Salas 907, 908, 910 e 912",
   "ano": 2027,
   "contrato": "Ativo",
   "ultimaAtualizacao": "",
-  "observacoes": "O aluguel corresponde às três salas em conjunto. O condomínio e o IPTU são controlados separadamente para cada sala.",
+  "observacoes": "O aluguel corresponde às quatro salas em conjunto por pertencer ao mesmo locador. \nO condomínio e o IPTU são controlados separadamente para cada sala.",
   "unidades": [
     "Sala 907",
     "Sala 908",
@@ -15,11 +15,11 @@
   "aluguel": [
     {
       "referencia": "Janeiro - Sala 907, Sala 908, Sala 910, Sala 912",
-      "valor": 6190,
-      "irFonte": 467.9,
-      "vencimento": "",
+      "valor": 6168.74,
+      "irFonte": 463.41,
+      "vencimento": "05/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Fevereiro - Sala 907, Sala 908, Sala 910, Sala 912",
