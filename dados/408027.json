@@ -8,7 +8,7 @@
   "aluguel": [
     {
       "referencia": "Janeiro",
-      "valor": 1400,00,
+      "valor": 1400.00,
       "vencimento": "10/01/2027",
       "dataPagamento": "10/01/2027",
       "status": "Pago"
