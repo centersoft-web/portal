@@ -102,6 +102,77 @@ function renderTabela(
   )}</th><th class="valor">Valor</th>${cabecalhoIR}<th>Vencimento</th><th>Pagamento</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 
+function base64ParaBytes(base64) {
+  const binario = atob(base64);
+  return Uint8Array.from(
+    binario,
+    caractere => caractere.charCodeAt(0)
+  );
+}
+
+async function derivarChave(senha, salt, iteracoes) {
+  const material = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(senha),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: iteracoes,
+      hash: "SHA-256"
+    },
+    material,
+    {name: "AES-GCM", length: 256},
+    false,
+    ["decrypt"]
+  );
+}
+
+async function descriptografarJSON(pacote, senha) {
+  if (
+    !pacote || pacote.versao !== 1 ||
+    pacote.algoritmo !== "AES-GCM" ||
+    pacote.derivacao !== "PBKDF2-SHA-256" ||
+    !pacote.salt || !pacote.iv || !pacote.conteudo
+  ) {
+    throw new Error("Arquivo criptografado inválido");
+  }
+  const salt = base64ParaBytes(pacote.salt);
+  const iv = base64ParaBytes(pacote.iv);
+  const chave = await derivarChave(
+    senha,
+    salt,
+    Number(pacote.iteracoes)
+  );
+  const aberto = await crypto.subtle.decrypt(
+    {name: "AES-GCM", iv},
+    chave,
+    base64ParaBytes(pacote.conteudo)
+  );
+  return JSON.parse(new TextDecoder().decode(aberto));
+}
+
+async function pedirSenhaEDescriptografar(pacote) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error("Criptografia indisponível neste navegador");
+  }
+  const senha = window.prompt(
+    "Digite a senha deste inquilino para acessar o portal:"
+  );
+  if (senha === null) throw new Error("Acesso cancelado");
+  if (!senha) throw new Error("A senha não pode ficar vazia");
+  try {
+    return await descriptografarJSON(pacote, senha);
+  }
+  catch (erro) {
+    throw new Error("Senha incorreta ou arquivo inválido");
+  }
+}
+
 async function iniciar() {
   const estado = $("#estado");
   const id = new URLSearchParams(location.search).get("id");
@@ -115,15 +186,16 @@ async function iniciar() {
 
   try {
     const resposta = await fetch(
-      `dados/${encodeURIComponent(id)}.json`,
+      `dados/${encodeURIComponent(id)}.enc.json`,
       {cache: "no-store"}
     );
 
     if (!resposta.ok) {
-      throw new Error("Cadastro não encontrado");
+      throw new Error("Cadastro criptografado não encontrado");
     }
 
-    const d = await resposta.json();
+    const pacote = await resposta.json();
+    const d = await pedirSenhaEDescriptografar(pacote);
 
     document.title = `Portal | ${texto(
       d.nome,
@@ -203,7 +275,11 @@ async function iniciar() {
   catch (e) {
     estado.classList.add("erro");
     estado.textContent =
-      "Não foi possível abrir este cadastro. Confira o link e se o arquivo existe na pasta dados.";
+      e.message === "Senha incorreta ou arquivo inválido"
+        ? "Senha incorreta. O cadastro não foi aberto."
+        : e.message === "Acesso cancelado"
+          ? "Acesso cancelado. Recarregue a página para tentar novamente."
+          : "Não foi possível abrir este cadastro. Confira o link e se o arquivo .enc.json existe na pasta dados.";
   }
 }
 
