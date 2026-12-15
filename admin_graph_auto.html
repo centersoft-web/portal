@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>Editor gráfico do Portal</title>
+
+    <style>
+        :root {
+            --azul: #163a63;
+            --azul-claro: #245a92;
+            --fundo: #f4f7fb;
+            --branco: #ffffff;
+            --texto: #17202a;
+            --muted: #667085;
+            --linha: #d8e1eb;
+            --verde: #16794a;
+            --vermelho: #a72b2b;
+            --vermelho-fundo: #fdecec;
+            --amarelo-fundo: #fff5da;
+            --amarelo-texto: #654600;
+            --sombra: 0 8px 25px rgba(27, 52, 79, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fundo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .topo {
+            padding: 11px 0;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--azul),
+                var(--azul-claro)
+            );
+        }
+
+        .limite {
+            width: min(1450px, calc(100% - 24px));
+            margin: 0 auto;
+        }
+
+        .topo h1 {
+            margin: 0;
+            font-size: 1.55rem;
+        }
+
+        .topo p {
+            margin: 3px 0 0;
+            font-size: 0.88rem;
+            opacity: 0.88;
+        }
+
+        .painel {
+            margin: 14px 0;
+            padding: 18px;
+            background: var(--branco);
+            border: 1px solid var(--linha);
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+        }
+
+        .aviso {
+            margin: 0 0 16px;
+            padding: 10px 13px;
+            color: var(--amarelo-texto);
+            background: var(--amarelo-fundo);
+            border-radius: 9px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .campo-duplo {
+            grid-column: span 2;
+        }
+
+        .campo-total {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #526070;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            color: var(--texto);
+            background: white;
+            border: 1px solid #b9c6d4;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        button:focus {
+            outline: 3px solid rgba(36, 90, 146, 0.22);
+            outline-offset: 1px;
+        }
+
+        textarea {
+            min-height: 78px;
+            resize: vertical;
+        }
+
+        #unidades {
+            min-height: 120px;
+        }
+
+        .botoes {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .botao {
+            padding: 10px 14px;
+            color: white;
+            background: var(--azul);
+            border: 0;
+            border-radius: 9px;
+            font-weight: 800;
+        }
+
+        .botao:hover {
+            filter: brightness(1.08);
+        }
+
+        .botao-secundario {
+            color: var(--azul);
+            background: #e8eef5;
+        }
+
+        .botao-verde {
+            color: white;
+            background: var(--verde);
+        }
+
+        .botao-excluir {
+            padding: 7px 10px;
+            color: var(--vermelho);
+            background: var(--vermelho-fundo);
+            border: 0;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .mensagem {
+            margin: 12px 0 0;
+            font-weight: 800;
+        }
+
+        .mensagem-sucesso {
+            color: var(--verde);
+        }
+
+        .mensagem-erro {
+            color: var(--vermelho);
+        }
+
+        .abas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .aba {
+            padding: 9px 15px;
+            color: var(--azul);
+            background: white;
+            border: 1px solid var(--linha);
+            border-radius: 999px;
+            font-weight: 800;
+        }
+
+        .aba.ativa {
+            color: white;
+            background: var(--azul);
+        }
+
+        .secao {
+            display: none;
+        }
+
+        .secao.ativa {
+            display: block;
+        }
+
+        .cabecalho-secao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 11px;
+        }
+
+        .cabecalho-secao h2 {
+            margin: 0;
+            color: var(--azul);
+            font-size: 1.25rem;
+        }
+
+        .quantidade {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .rolagem-tabela {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 7px;
+            border-top: 1px solid var(--linha);
+            text-align: left;
+        }
+
+        th {
+            color: #526070;
+            background: #f7f9fc;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+        }
+
+        td input,
+        td select {
+            padding: 8px;
+        }
+
+        .coluna-referencia {
+            min-width: 250px;
+        }
+
+        .coluna-valor {
+            width: 135px;
+        }
+
+        .coluna-data {
+            width: 150px;
+        }
+
+        .coluna-status {
+            width: 145px;
+        }
+
+        .coluna-acao {
+            width: 80px;
+            text-align: center;
+        }
+
+        .sem-lancamentos {
+            padding: 22px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .rodape {
+            padding: 0 0 25px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .grade {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .campo-duplo {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .grade {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-duplo,
+            .campo-total {
+                grid-column: span 1;
+            }
+
+            .cabecalho-secao {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="limite">
+            <h1>Editor gráfico do Portal</h1>
+
+            <p>
+                Abra, edite e baixe arquivos JSON usando campos e tabelas.
+            </p>
+        </div>
+    </header>
+
+    <main class="limite">
+
+        <section class="painel">
+
+            <p class="aviso">
+                <strong>Identificador:</strong>
+                use letras sem acento, números, hífen ou sublinhado.
+                Não digite <strong>.json</strong>.
+                Os valores podem ser informados com vírgula ou ponto.
+            </p>
+
+            <div class="grade">
+
+                <div class="campo-duplo">
+                    <label for="arquivo">
+                        Abrir um JSON existente
+                    </label>
+
+                    <input
+                        id="arquivo"
+                        type="file"
+                        accept=".json,application/json"
+                    >
+                </div>
+
+                <div>
+                    <label for="identificador">
+                        Identificador do arquivo
+                    </label>
+
+                    <input
+                        id="identificador"
+                        type="text"
+                        value="inquilino-01"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="botoes">
+                    <button
+                        id="novoCadastro"
+                        class="botao botao-secundario"
+                        type="button"
+                    >
+                        Novo cadastro
+                    </button>
+
+                    <button
+                        id="baixarJSON"
+                        class="botao botao-verde"
+                        type="button"
+                    >
+                        Baixar JSON
+                    </button>
+                </div>
+
+                <div class="campo-duplo">
+                    <label for="nome">
+                        Nome do inquilino ou empresa
+                    </label>
+
+                    <input
+                        id="nome"
+                        type="text"
+                    >
+                </div>
+
+                <div class="campo-duplo">
+                    <label for="imovel">
+                        Descrição geral do imóvel
+                    </label>
+
+                    <input
+                        id="imovel"
+                        type="text"
+                        placeholder="Ex.: Salas comerciais 01, 02 e 03"
+                    >
+                </div>
+
+                <div>
+                    <label for="ano">
+                        Ano
+                    </label>
+
+                    <input
+                        id="ano"
+                        type="number"
+                        min="2000"
+                        max="2100"
+                    >
+                </div>
+
+                <div>
+                    <label for="contrato">
+                        Contrato
+                    </label>
+
+                    <select id="contrato">
+                        <option value="Ativo">Ativo</option>
+                        <option value="Encerrado">Encerrado</option>
+                        <option value="Suspenso">Suspenso</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ultimaAtualizacao">
+                        Última atualização
+                    </label>
+
+                    <input
+                        id="ultimaAtualizacao"
+                        type="text"
+                        placeholder="dd/mm/aaaa"
+                    >
+                </div>
+
+                <div></div>
+
+                <div class="campo-total">
+                    <label for="observacoes">
+                        Observações
+                    </label>
+
+                    <textarea id="observacoes"></textarea>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="painel">
+
+            <h2 style="margin-top: 0; color: #163a63;">
+                Unidades e geração automática
+            </h2>
+
+            <p class="aviso">
+                Informe uma unidade por linha. O aluguel será gerado
+                conjuntamente para todas as unidades. Condomínio e IPTU
+                serão gerados separadamente para cada unidade.
+            </p>
+
+            <div class="grade">
+
+                <div class="campo-duplo">
+                    <label for="unidades">
+                        Unidades do imóvel, uma por linha
+                    </label>
+
+                    <textarea
+                        id="unidades"
+                        placeholder="Sala 01&#10;Sala 02&#10;Sala 03"
+                    >Sala 01
+Sala 02
+Sala 03</textarea>
+                </div>
+
+                <div>
+                    <label for="modalidadeIPTU">
+                        Forma de pagamento do IPTU
+                    </label>
+
+                    <select id="modalidadeIPTU">
+                        <option value="mensal">
+                            Mensal, separado por unidade
+                        </option>
+
+                        <option value="cota-unica">
+                            Cota única, separada por unidade
+                        </option>
+                    </select>
+                </div>
+
+                <div class="botoes">
+                    <button
+                        id="gerarLancamentos"
+                        class="botao"
+                        type="button"
+                    >
+                        Gerar relações do ano
+                    </button>
+                </div>
+
+            </div>
+
+            <p
+                id="mensagem"
+                class="mensagem"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+        <section class="painel">
+
+            <div class="abas">
+
+                <button
+                    class="aba ativa"
+                    data-secao="aluguel"
+                    type="button"
+                >
+                    Aluguel
+                </button>
+
+                <button
+                    class="aba"
+                    data-secao="condominio"
+                    type="button"
+                >
+                    Condomínio
+                </button>
+
+                <button
+                    class="aba"
+                    data-secao="iptu"
+                    type="button"
+                >
+                    IPTU
+                </button>
+
+            </div>
+
+            <div
+                id="aluguel"
+                class="secao ativa"
+            ></div>
+
+            <div
+                id="condominio"
+                class="secao"
+            ></div>
+
+            <div
+                id="iptu"
+                class="secao"
+            ></div>
+
+        </section>
+
+    </main>
+
+    <footer class="limite rodape">
+        Os dados são processados localmente pelo navegador.
+        O editor gera um novo arquivo JSON para download.
+    </footer>
+
+    <script>
+        "use strict";
+
+        const grupos = [
+            "aluguel",
+            "condominio",
+            "iptu"
+        ];
+
+        const mesesDoAno = [
+            "Janeiro",
+            "Fevereiro",
+            "Março",
+            "Abril",
+            "Maio",
+            "Junho",
+            "Julho",
+            "Agosto",
+            "Setembro",
+            "Outubro",
+            "Novembro",
+            "Dezembro"
+        ];
+
+        let dados = criarCadastroVazio();
+
+        const elemento = seletor =>
+            document.querySelector(seletor);
+
+        function criarCadastroVazio() {
+            return {
+                nome: "",
+                imovel: "",
+                ano: new Date().getFullYear(),
+                contrato: "Ativo",
+                ultimaAtualizacao: "",
+                observacoes: "",
+
+                unidades: [
+                    "Sala 01",
+                    "Sala 02",
+                    "Sala 03"
+                ],
+
+                modalidadeIPTU: "mensal",
+
+                aluguel: [],
+                condominio: [],
+                iptu: []
+            };
+        }
+
+        function criarLancamentoVazio() {
+            return {
+                referencia: "",
+                valor: 0,
+                vencimento: "",
+                dataPagamento: "",
+                status: "Pendente"
+            };
+        }
+
+        function criarLancamento(referencia) {
+            return {
+                referencia: referencia,
+                valor: 0,
+                vencimento: "",
+                dataPagamento: "",
+                status: "Pendente"
+            };
+        }
+
+        function mostrarMensagem(texto, sucesso = true) {
+            const mensagem = elemento("#mensagem");
+
+            mensagem.textContent = texto;
+
+            mensagem.className =
+                "mensagem " +
+                (
+                    sucesso
+                        ? "mensagem-sucesso"
+                        : "mensagem-erro"
+                );
+        }
+
+        function protegerHTML(valor) {
+            return String(valor ?? "").replace(
+                /[&<>"']/g,
+                caractere => ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                })[caractere]
+            );
+        }
+
+        function converterValor(valor) {
+            if (typeof valor === "number") {
+                return Number.isFinite(valor)
+                    ? valor
+                    : 0;
+            }
+
+            let texto = String(valor ?? "")
+                .trim()
+                .replace(/\s/g, "")
+                .replace(/R\$/gi, "");
+
+            if (texto === "") {
+                return 0;
+            }
+
+            /*
+             * Formatos aceitos:
+             *
+             * 1400
+             * 1400,50
+             * 1400.50
+             * 1.400,50
+             */
+            if (texto.includes(",")) {
+                texto = texto
+                    .replace(/\./g, "")
+                    .replace(",", ".");
+            }
+
+            const numero = Number(texto);
+
+            return Number.isFinite(numero)
+                ? numero
+                : 0;
+        }
+
+        function formatarValorParaCampo(valor) {
+            const numero = converterValor(valor);
+
+            return numero.toLocaleString(
+                "pt-BR",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
+        }
+
+        function obterUnidadesInformadas() {
+            return elemento("#unidades")
+                .value
+                .split("\n")
+                .map(unidade => unidade.trim())
+                .filter(unidade => unidade !== "");
+        }
+
+        function gerarAluguelConjunto(unidades) {
+            const descricao =
+                unidades.join(", ");
+
+            return mesesDoAno.map(mes => {
+                return criarLancamento(
+                    mes + " - " + descricao
+                );
+            });
+        }
+
+        function gerarCondominioSeparado(unidades) {
+            const lancamentos = [];
+
+            mesesDoAno.forEach(mes => {
+                unidades.forEach(unidade => {
+                    lancamentos.push(
+                        criarLancamento(
+                            unidade + " - " + mes
+                        )
+                    );
+                });
+            });
+
+            return lancamentos;
+        }
+
+        function gerarIPTUMensal(unidades) {
+            const lancamentos = [];
+
+            mesesDoAno.forEach(mes => {
+                unidades.forEach(unidade => {
+                    lancamentos.push(
+                        criarLancamento(
+                            unidade + " - " + mes
+                        )
+                    );
+                });
+            });
+
+            return lancamentos;
+        }
+
+        function gerarIPTUCotaUnica(unidades) {
+            return unidades.map(unidade => {
+                return criarLancamento(
+                    unidade + " - Cota única"
+                );
+            });
+        }
+
+        function nomeDoGrupo(grupo) {
+            if (grupo === "aluguel") {
+                return "Aluguel";
+            }
+
+            if (grupo === "condominio") {
+                return "Condomínio";
+            }
+
+            return "IPTU";
+        }
+
+        function criarOpcoesStatus(statusAtual) {
+            const statusDisponiveis = [
+                "Pago",
+                "Pendente",
+                "A vencer",
+                "Atrasado"
+            ];
+
+            return statusDisponiveis
+                .map(status => {
+                    const selecionado =
+                        status === statusAtual
+                            ? " selected"
+                            : "";
+
+                    return `
+                        <option${selecionado}>
+                            ${status}
+                        </option>
+                    `;
+                })
+                .join("");
+        }
+
+        function renderizarGrupo(grupo) {
+            const area =
+                document.getElementById(grupo);
+
+            const lancamentos =
+                dados[grupo] || [];
+
+            const linhas = lancamentos
+                .map((lancamento, indice) => {
+                    return `
+                        <tr data-indice="${indice}">
+
+                            <td>
+                                <input
+                                    class="campo-referencia"
+                                    type="text"
+                                    value="${protegerHTML(
+                                        lancamento.referencia
+                                    )}"
+                                    placeholder="Referência"
+                                >
+                            </td>
+
+                            <td>
+                                <input
+                                    class="campo-valor"
+                                    type="text"
+                                    inputmode="decimal"
+                                    value="${protegerHTML(
+                                        formatarValorParaCampo(
+                                            lancamento.valor
+                                        )
+                                    )}"
+                                    placeholder="0,00"
+                                >
+                            </td>
+
+                            <td>
+                                <input
+                                    class="campo-vencimento"
+                                    type="text"
+                                    value="${protegerHTML(
+                                        lancamento.vencimento
+                                    )}"
+                                    placeholder="dd/mm/aaaa"
+                                >
+                            </td>
+
+                            <td>
+                                <input
+                                    class="campo-pagamento"
+                                    type="text"
+                                    value="${protegerHTML(
+                                        lancamento.dataPagamento
+                                    )}"
+                                    placeholder="dd/mm/aaaa"
+                                >
+                            </td>
+
+                            <td>
+                                <select class="campo-status">
+                                    ${criarOpcoesStatus(
+                                        lancamento.status
+                                    )}
+                                </select>
+                            </td>
+
+                            <td class="coluna-acao">
+                                <button
+                                    class="botao-excluir"
+                                    type="button"
+                                >
+                                    Excluir
+                                </button>
+                            </td>
+
+                        </tr>
+                    `;
+                })
+                .join("");
+
+            const conteudoTabela = linhas || `
+                <tr>
+                    <td
+                        class="sem-lancamentos"
+                        colspan="6"
+                    >
+                        Nenhum lançamento cadastrado.
+                        Clique em “Adicionar lançamento”.
+                    </td>
+                </tr>
+            `;
+
+            area.innerHTML = `
+                <div class="cabecalho-secao">
+
+                    <div>
+                        <h2>${nomeDoGrupo(grupo)}</h2>
+
+                        <div class="quantidade">
+                            ${lancamentos.length}
+                            lançamento(s)
+                        </div>
+                    </div>
+
+                    <button
+                        class="botao adicionar-lancamento"
+                        type="button"
+                    >
+                        Adicionar lançamento
+                    </button>
+
+                </div>
+
+                <div class="rolagem-tabela">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th class="coluna-referencia">
+                                    Referência
+                                </th>
+
+                                <th class="coluna-valor">
+                                    Valor
+                                </th>
+
+                                <th class="coluna-data">
+                                    Vencimento
+                                </th>
+
+                                <th class="coluna-data">
+                                    Pagamento
+                                </th>
+
+                                <th class="coluna-status">
+                                    Situação
+                                </th>
+
+                                <th class="coluna-acao">
+                                    Ação
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            ${conteudoTabela}
+                        </tbody>
+
+                    </table>
+
+                </div>
+            `;
+
+            area
+                .querySelector(
+                    ".adicionar-lancamento"
+                )
+                .addEventListener(
+                    "click",
+                    () => {
+                        capturarGrupo(grupo);
+
+                        dados[grupo].push(
+                            criarLancamentoVazio()
+                        );
+
+                        renderizarGrupo(grupo);
+                    }
+                );
+
+            area
+                .querySelectorAll(
+                    ".botao-excluir"
+                )
+                .forEach(botao => {
+                    botao.addEventListener(
+                        "click",
+                        evento => {
+                            capturarGrupo(grupo);
+
+                            const linha =
+                                evento.target.closest("tr");
+
+                            const indice =
+                                Number(
+                                    linha.dataset.indice
+                                );
+
+                            dados[grupo].splice(
+                                indice,
+                                1
+                            );
+
+                            renderizarGrupo(grupo);
+                        }
+                    );
+                });
+        }
+
+        function capturarGrupo(grupo) {
+            const linhas = [
+                ...document.querySelectorAll(
+                    `#${grupo} tbody tr[data-indice]`
+                )
+            ];
+
+            dados[grupo] = linhas.map(linha => {
+                return {
+                    referencia:
+                        linha
+                            .querySelector(
+                                ".campo-referencia"
+                            )
+                            .value
+                            .trim(),
+
+                    valor:
+                        converterValor(
+                            linha
+                                .querySelector(
+                                    ".campo-valor"
+                                )
+                                .value
+                        ),
+
+                    vencimento:
+                        linha
+                            .querySelector(
+                                ".campo-vencimento"
+                            )
+                            .value
+                            .trim(),
+
+                    dataPagamento:
+                        linha
+                            .querySelector(
+                                ".campo-pagamento"
+                            )
+                            .value
+                            .trim(),
+
+                    status:
+                        linha
+                            .querySelector(
+                                ".campo-status"
+                            )
+                            .value
+                };
+            });
+        }
+
+        function capturarFormulario() {
+            grupos.forEach(capturarGrupo);
+
+            dados.nome =
+                elemento("#nome").value.trim();
+
+            dados.imovel =
+                elemento("#imovel").value.trim();
+
+            dados.ano =
+                Number(elemento("#ano").value) ||
+                new Date().getFullYear();
+
+            dados.contrato =
+                elemento("#contrato").value;
+
+            dados.ultimaAtualizacao =
+                elemento("#ultimaAtualizacao")
+                    .value
+                    .trim();
+
+            dados.observacoes =
+                elemento("#observacoes")
+                    .value
+                    .trim();
+
+            dados.unidades =
+                obterUnidadesInformadas();
+
+            dados.modalidadeIPTU =
+                elemento("#modalidadeIPTU").value;
+
+            return dados;
+        }
+
+        function preencherFormulario(novosDados) {
+            dados = {
+                ...criarCadastroVazio(),
+                ...novosDados
+            };
+
+            grupos.forEach(grupo => {
+                if (!Array.isArray(dados[grupo])) {
+                    dados[grupo] = [];
+                }
+            });
+
+            elemento("#nome").value =
+                dados.nome || "";
+
+            elemento("#imovel").value =
+                dados.imovel || "";
+
+            elemento("#ano").value =
+                dados.ano ||
+                new Date().getFullYear();
+
+            elemento("#contrato").value =
+                dados.contrato || "Ativo";
+
+            elemento("#ultimaAtualizacao").value =
+                dados.ultimaAtualizacao || "";
+
+            elemento("#observacoes").value =
+                dados.observacoes || "";
+
+            elemento("#unidades").value =
+                Array.isArray(dados.unidades)
+                    ? dados.unidades.join("\n")
+                    : "";
+
+            elemento("#modalidadeIPTU").value =
+                dados.modalidadeIPTU || "mensal";
+
+            grupos.forEach(renderizarGrupo);
+        }
+
+        function limparNomeDoArquivo(nomeArquivo) {
+            return nomeArquivo
+                .replace(/\.json$/i, "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^A-Za-z0-9_-]/g, "-");
+        }
+
+        elemento("#arquivo").addEventListener(
+            "change",
+            async () => {
+                const arquivo =
+                    elemento("#arquivo").files[0];
+
+                if (!arquivo) {
+                    return;
+                }
+
+                try {
+                    const texto =
+                        await arquivo.text();
+
+                    const conteudo =
+                        JSON.parse(texto);
+
+                    preencherFormulario(conteudo);
+
+                    elemento("#identificador").value =
+                        limparNomeDoArquivo(
+                            arquivo.name
+                        );
+
+                    mostrarMensagem(
+                        "Arquivo aberto com sucesso."
+                    );
+                }
+                catch (erro) {
+                    mostrarMensagem(
+                        "Não foi possível abrir o JSON: " +
+                        erro.message,
+                        false
+                    );
+                }
+            }
+        );
+
+        elemento("#novoCadastro").addEventListener(
+            "click",
+            () => {
+                preencherFormulario(
+                    criarCadastroVazio()
+                );
+
+                elemento("#identificador").value =
+                    "inquilino-01";
+
+                elemento("#arquivo").value = "";
+
+                mostrarMensagem(
+                    "Novo cadastro iniciado."
+                );
+            }
+        );
+
+        elemento("#gerarLancamentos").addEventListener(
+            "click",
+            () => {
+                grupos.forEach(capturarGrupo);
+
+                const unidades =
+                    obterUnidadesInformadas();
+
+                if (unidades.length === 0) {
+                    mostrarMensagem(
+                        "Informe pelo menos uma unidade.",
+                        false
+                    );
+
+                    return;
+                }
+
+                const possuiLancamentos =
+                    dados.aluguel.length > 0 ||
+                    dados.condominio.length > 0 ||
+                    dados.iptu.length > 0;
+
+                if (possuiLancamentos) {
+                    const confirmou = window.confirm(
+                        "Esta operação substituirá os " +
+                        "lançamentos atuais de aluguel, " +
+                        "condomínio e IPTU. Deseja continuar?"
+                    );
+
+                    if (!confirmou) {
+                        return;
+                    }
+                }
+
+                dados.unidades = unidades;
+
+                dados.modalidadeIPTU =
+                    elemento("#modalidadeIPTU").value;
+
+                /*
+                 * Aluguel:
+                 * um valor mensal para todas as unidades.
+                 */
+                dados.aluguel =
+                    gerarAluguelConjunto(unidades);
+
+                /*
+                 * Condomínio:
+                 * um lançamento mensal para cada unidade.
+                 */
+                dados.condominio =
+                    gerarCondominioSeparado(unidades);
+
+                /*
+                 * IPTU:
+                 * mensal ou cota única, sempre separado
+                 * por unidade.
+                 */
+                if (
+                    dados.modalidadeIPTU ===
+                    "cota-unica"
+                ) {
+                    dados.iptu =
+                        gerarIPTUCotaUnica(unidades);
+                }
+                else {
+                    dados.iptu =
+                        gerarIPTUMensal(unidades);
+                }
+
+                grupos.forEach(renderizarGrupo);
+
+                mostrarMensagem(
+                    "As relações do ano foram geradas."
+                );
+            }
+        );
+
+        elemento("#baixarJSON").addEventListener(
+            "click",
+            () => {
+                const conteudo =
+                    capturarFormulario();
+
+                const identificador =
+                    elemento("#identificador")
+                        .value
+                        .trim()
+                        .normalize("NFD")
+                        .replace(
+                            /[\u0300-\u036f]/g,
+                            ""
+                        );
+
+                if (
+                    !/^[A-Za-z0-9_-]+$/.test(
+                        identificador
+                    )
+                ) {
+                    mostrarMensagem(
+                        "Identificador inválido. " +
+                        "Exemplo: empresa-salas-01-02-03",
+                        false
+                    );
+
+                    return;
+                }
+
+                if (!conteudo.nome) {
+                    mostrarMensagem(
+                        "Preencha o nome do inquilino ou da empresa.",
+                        false
+                    );
+
+                    return;
+                }
+
+                if (!conteudo.imovel) {
+                    mostrarMensagem(
+                        "Preencha a descrição geral do imóvel.",
+                        false
+                    );
+
+                    return;
+                }
+
+                const textoJSON =
+                    JSON.stringify(
+                        conteudo,
+                        null,
+                        2
+                    );
+
+                const arquivo =
+                    new Blob(
+                        [textoJSON],
+                        {
+                            type:
+                                "application/json;charset=utf-8"
+                        }
+                    );
+
+                const enderecoTemporario =
+                    URL.createObjectURL(arquivo);
+
+                const link =
+                    document.createElement("a");
+
+                link.href =
+                    enderecoTemporario;
+
+                link.download =
+                    identificador + ".json";
+
+                link.style.display =
+                    "none";
+
+                document.body.appendChild(link);
+
+                link.click();
+
+                setTimeout(
+                    () => {
+                        URL.revokeObjectURL(
+                            enderecoTemporario
+                        );
+
+                        link.remove();
+                    },
+                    1500
+                );
+
+                mostrarMensagem(
+                    "JSON gerado. Verifique a pasta Downloads."
+                );
+            }
+        );
+
+        document
+            .querySelectorAll(".aba")
+            .forEach(botao => {
+                botao.addEventListener(
+                    "click",
+                    () => {
+                        grupos.forEach(
+                            capturarGrupo
+                        );
+
+                        document
+                            .querySelectorAll(".aba")
+                            .forEach(aba => {
+                                aba.classList.toggle(
+                                    "ativa",
+                                    aba === botao
+                                );
+                            });
+
+                        document
+                            .querySelectorAll(".secao")
+                            .forEach(secao => {
+                                secao.classList.toggle(
+                                    "ativa",
+                                    secao.id ===
+                                        botao.dataset.secao
+                                );
+                            });
+                    }
+                );
+            });
+
+        preencherFormulario(
+            criarCadastroVazio()
+        );
+    </script>
+
+</body>
+</html>
