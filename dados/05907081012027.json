@@ -113,35 +113,35 @@
   "condominio": [
     {
       "referencia": "Sala 907 - Janeiro",
-      "valor": 0,
+      "valor": 907.88,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 908 - Janeiro",
-      "valor": 0,
+      "valor": 907.88,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 910 - Janeiro",
-      "valor": 0,
+      "valor": 953.26,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 912 - Janeiro",
-      "valor": 0,
+      "valor": 885.18,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 907 - Fevereiro",

@@ -110,11 +110,11 @@
   "condominio": [
     {
       "referencia": "Sala 807 - Janeiro",
-      "valor": 0,
+      "valor": 907.88,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 807 - Fevereiro",

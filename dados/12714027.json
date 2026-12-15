@@ -110,11 +110,11 @@
   "condominio": [
     {
       "referencia": "Sala 714 - Janeiro",
-      "valor": 0,
+      "valor": 885.18,
       "irFonte": 0,
-      "vencimento": "",
+      "vencimento": "01/01/2027",
       "dataPagamento": "",
-      "status": "Não lançado"
+      "status": "A vencer"
     },
     {
       "referencia": "Sala 714 - Fevereiro",
