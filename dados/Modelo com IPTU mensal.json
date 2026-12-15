@@ -1,0 +1,266 @@
+{
+  "nome": "Nome do inquilino",
+  "imovel": "Identificação do imóvel",
+  "ano": 2026,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "",
+  "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "aluguel": [
+    {
+      "referencia": "Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "condominio": [
+    {
+      "referencia": "Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "iptu": [
+    {
+      "referencia": "Parcela 1/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 2/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 3/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 4/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 5/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 6/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 7/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 8/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 9/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 10/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 11/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Parcela 12/12",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ]
+}
