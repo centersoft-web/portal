@@ -1,0 +1,45 @@
+{
+  "nome": "Antônio da Silva",
+  "imovel": "Apartamento 12 - Rua Exemplo, 100",
+  "ano": 2026,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "15/12/2026",
+  "observacoes": "Demonstrativo de pagamentos do ano de 2026",
+
+  "aluguel": [
+    {
+      "referencia": "Janeiro",
+      "valor": 1500,
+      "vencimento": "10/01/2026",
+      "dataPagamento": "08/01/2026",
+      "status": "Pago"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 1500,
+      "vencimento": "10/02/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    }
+  ],
+
+  "condominio": [
+    {
+      "referencia": "Janeiro",
+      "valor": 420,
+      "vencimento": "08/01/2026",
+      "dataPagamento": "07/01/2026",
+      "status": "Pago"
+    }
+  ],
+
+  "iptu": [
+    {
+      "referencia": "1/10",
+      "valor": 135.75,
+      "vencimento": "15/01/2026",
+      "dataPagamento": "14/01/2026",
+      "status": "Pago"
+    }
+  ]
+}
