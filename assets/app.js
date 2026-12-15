@@ -184,18 +184,46 @@ async function iniciar() {
     return;
   }
 
+  const senha = window.prompt(
+    "Digite a senha deste inquilino para acessar o portal:"
+  );
+
+  if (senha === null) {
+    estado.classList.add("erro");
+    estado.textContent =
+      "Acesso cancelado. Recarregue a página para tentar novamente.";
+    return;
+  }
+
+  if (!senha) {
+    estado.classList.add("erro");
+    estado.textContent =
+      "A senha não pode ficar vazia. Recarregue a página para tentar novamente.";
+    return;
+  }
+
   try {
+    const caminho =
+      `dados/${encodeURIComponent(id)}.enc.json`;
     const resposta = await fetch(
-      `dados/${encodeURIComponent(id)}.enc.json`,
+      caminho,
       {cache: "no-store"}
     );
 
     if (!resposta.ok) {
-      throw new Error("Cadastro criptografado não encontrado");
+      throw new Error(
+        `Arquivo não localizado: ${caminho} (HTTP ${resposta.status})`
+      );
     }
 
     const pacote = await resposta.json();
-    const d = await pedirSenhaEDescriptografar(pacote);
+    let d;
+    try {
+      d = await descriptografarJSON(pacote, senha);
+    }
+    catch (erro) {
+      throw new Error("Senha incorreta ou arquivo inválido");
+    }
 
     document.title = `Portal | ${texto(
       d.nome,
@@ -277,9 +305,7 @@ async function iniciar() {
     estado.textContent =
       e.message === "Senha incorreta ou arquivo inválido"
         ? "Senha incorreta. O cadastro não foi aberto."
-        : e.message === "Acesso cancelado"
-          ? "Acesso cancelado. Recarregue a página para tentar novamente."
-          : "Não foi possível abrir este cadastro. Confira o link e se o arquivo .enc.json existe na pasta dados.";
+        : `Não foi possível abrir este cadastro. ${e.message}`;
   }
 }
 
