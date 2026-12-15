@@ -1,45 +1,252 @@
 {
-  "nome": "Antônio da Silva",
-  "imovel": "Apartamento 12 - Rua Exemplo, 100",
+  "nome": "Nome do inquilino",
+  "imovel": "Identificação do imóvel",
   "ano": 2026,
   "contrato": "Ativo",
   "ultimaAtualizacao": "15/12/2026",
-  "observacoes": "Demonstrativo de pagamentos do ano de 2026",
-
+  "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
   "aluguel": [
     {
       "referencia": "Janeiro",
-      "valor": 1500,
+      "valor": 0,
       "vencimento": "10/01/2026",
-      "dataPagamento": "08/01/2026",
-      "status": "Pago"
+      "dataPagamento": "-",
+      "status": "Pendente"
     },
     {
       "referencia": "Fevereiro",
-      "valor": 1500,
+      "valor": 0,
       "vencimento": "10/02/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "10/03/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "10/04/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "10/05/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "10/06/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "10/07/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "10/08/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "10/09/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "10/10/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "10/11/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "10/12/2026",
       "dataPagamento": "-",
       "status": "Pendente"
     }
   ],
-
   "condominio": [
     {
       "referencia": "Janeiro",
-      "valor": 420,
+      "valor": 0,
       "vencimento": "08/01/2026",
-      "dataPagamento": "07/01/2026",
-      "status": "Pago"
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 0,
+      "vencimento": "08/02/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "08/03/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "08/04/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "08/05/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "08/06/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "08/07/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "08/08/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "08/09/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "08/10/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "08/11/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "08/12/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
     }
   ],
-
   "iptu": [
     {
       "referencia": "1/10",
-      "valor": 135.75,
+      "valor": 0,
       "vencimento": "15/01/2026",
-      "dataPagamento": "14/01/2026",
-      "status": "Pago"
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "2/10",
+      "valor": 0,
+      "vencimento": "15/02/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "3/10",
+      "valor": 0,
+      "vencimento": "15/03/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "4/10",
+      "valor": 0,
+      "vencimento": "15/04/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "5/10",
+      "valor": 0,
+      "vencimento": "15/05/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "6/10",
+      "valor": 0,
+      "vencimento": "15/06/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "7/10",
+      "valor": 0,
+      "vencimento": "15/07/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "8/10",
+      "valor": 0,
+      "vencimento": "15/08/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "9/10",
+      "valor": 0,
+      "vencimento": "15/09/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "10/10",
+      "valor": 0,
+      "vencimento": "15/10/2026",
+      "dataPagamento": "-",
+      "status": "Pendente"
     }
   ]
 }
