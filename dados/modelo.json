@@ -1,0 +1,11 @@
+{
+  "nome": "Nome do inquilino",
+  "imovel": "Identificação do imóvel",
+  "ano": 2026,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "15/12/2026",
+  "observacoes": "",
+  "aluguel": [],
+  "condominio": [],
+  "iptu": []
+}
