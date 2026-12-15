@@ -1,0 +1,189 @@
+{
+  "nome": "TATIANE MACEDO DE SANTANA",
+  "imovel": "Osasco Office",
+  "ano": 2027,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "",
+  "observacoes": "Demonstrativo anual de aluguel, condomínio e IPTU.",
+  "aluguel": [
+    {
+      "referencia": "Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "condominio": [
+    {
+      "referencia": "Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+  "iptu": [
+    {
+      "referencia": "Cota única",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ]
+}

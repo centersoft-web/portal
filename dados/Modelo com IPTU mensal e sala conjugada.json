@@ -1,0 +1,605 @@
+{
+  "nome": "Nome do inquilino ou empresa",
+  "imovel": "Salas comerciais 01, 02 e 03 - locação conjunta",
+  "ano": 2026,
+  "contrato": "Ativo",
+  "ultimaAtualizacao": "",
+  "observacoes": "O aluguel corresponde às três salas em conjunto. O condomínio e o IPTU são controlados separadamente para cada sala.",
+
+  "aluguel": [
+    {
+      "referencia": "Janeiro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Fevereiro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Março - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Abril - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Maio - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Junho - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Julho - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Agosto - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Setembro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Outubro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Novembro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Dezembro - Salas 01, 02 e 03",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+
+  "condominio": [
+    {
+      "referencia": "Sala 01 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ],
+
+  "iptu": [
+    {
+      "referencia": "Sala 01 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Janeiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Fevereiro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Março",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Abril",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Maio",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Junho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Julho",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Agosto",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Setembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Outubro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Novembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 01 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 02 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    },
+    {
+      "referencia": "Sala 03 - Dezembro",
+      "valor": 0,
+      "vencimento": "",
+      "dataPagamento": "",
+      "status": "Pendente"
+    }
+  ]
+}
