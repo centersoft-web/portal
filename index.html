@@ -17,7 +17,7 @@
 <form id="loginForm"><label class="field" for="codigo">Código do inquilino</label><input id="codigo" name="codigo" autocomplete="username" maxlength="80" required placeholder="Digite seu código">
 <label class="field" for="senha">Senha</label><div class="password-row"><input id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button id="toggleSenha" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha">Mostrar</button></div>
 <div class="actions"><button class="btn" id="loginBtn" type="submit">Entrar no portal</button><button class="btn secondary" id="demoBtn" type="button">Ver demonstração</button></div></form>
-<div id="status" class="message" role="status" aria-live="polite" hidden></div><p style="font-size:.82rem">Demonstração com dados fictícios. Para acesso real, o administrador deve configurar uma API de autenticação segura no servidor.</p>
+<div id="status" class="message" role="status" aria-live="polite" hidden></div><p style="font-size:.82rem">Demonstração com dados fictícios. Para acesso real, informe o código do arquivo e a senha recebida do administrador.</p>
 </section>
 <div id="portal" hidden>
 <section class="panel profile"><div><p class="eyebrow">Inquilino</p><h2 id="nome"></h2><p class="muted" id="imovel"></p></div><dl class="meta"><div><dt>Ano</dt><dd id="ano"></dd></div><div><dt>Contrato</dt><dd id="contrato"></dd></div><div><dt>Atualização</dt><dd id="atualizacao"></dd></div></dl></section>
@@ -40,13 +40,30 @@ function showPortal(data){if(!data||typeof data!=='object'||!Array.isArray(data.
  for(const [tipo,title] of Object.entries(headings)){const target=$('secao-'+tipo);target.replaceChildren();const h=document.createElement('h2');h.textContent=title;target.append(h);const table=document.createElement('table');const thead=document.createElement('thead');const hr=document.createElement('tr');for(const label of ['Referência','Vencimento','Valor','Situação']){const c=document.createElement('th');c.textContent=label;hr.append(c)}thead.append(hr);table.append(thead);const tb=document.createElement('tbody');const list=items.filter(i=>i&&String(i.tipo||'').toLowerCase()===tipo);for(const item of list){const row=document.createElement('tr');for(const v of [item.referencia,item.vencimento,money(item.valor),item.status]){const c=document.createElement('td');c.textContent=String(v??'');row.append(c)}tb.append(row)}if(!list.length){const row=document.createElement('tr');const c=document.createElement('td');c.colSpan=4;c.textContent='Nenhum lançamento cadastrado.';row.append(c);tb.append(row)}table.append(tb);target.append(table)}
  $('portal').hidden=false;$('loginPanel').hidden=true;$('topActions').hidden=false;}
  function logout(){ $('loginForm').reset();$('senha').type='password';$('toggleSenha').textContent='Mostrar';$('toggleSenha').setAttribute('aria-label','Mostrar senha');$('toggleSenha').setAttribute('aria-pressed','false');$('portal').hidden=true;$('loginPanel').hidden=false;$('topActions').hidden=true;status('');$('codigo').focus();}
- $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const codigo=$('codigo').value.trim(),senha=$('senha').value;if(!codigo||!senha){status('Preencha o código e a senha.',true);return}const btn=$('loginBtn');btn.disabled=true;status('Verificando acesso...');try{
- // API a ser implementada no servidor: autentica e devolve dados SOMENTE do usuário autorizado.
- // Nunca coloque senhas, cadastros de outros inquilinos ou dados privados em um JSON público.
- const res=await fetch('/api/inquilino/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({codigo,senha})});
- if(!res.ok)throw Error(res.status===401?'Código ou senha incorretos.':res.status===404?'O serviço de login ainda não está configurado.':'Não foi possível autenticar.');
- const data=await res.json();showPortal(data);$('senha').value='';status('');
- }catch(err){status(err instanceof TypeError?'Não foi possível conectar ao servidor de autenticação.':err.message,true)}finally{btn.disabled=false}});
+ // O arquivo <codigo>.enc.json deve estar na mesma pasta deste index.html.
+ const b64bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+ async function abrirArquivoCriptografado(codigo,senha){
+   if(!/^[a-zA-Z0-9_-]{1,80}$/.test(codigo))throw Error('Código inválido. Informe apenas o nome do arquivo, sem .enc.json.');
+   const caminho='./'+encodeURIComponent(codigo)+'.enc.json';
+   const resposta=await fetch(caminho,{cache:'no-store'});
+   if(!resposta.ok)throw Error(resposta.status===404?'Arquivo do inquilino não encontrado.':'Não foi possível carregar o arquivo do inquilino.');
+   const arquivo=await resposta.json();
+   if(arquivo.versao!==1||arquivo.algoritmo!=='AES-GCM'||arquivo.derivacao!=='PBKDF2-SHA-256'||!Number.isInteger(arquivo.iteracoes)||arquivo.iteracoes<1||arquivo.iteracoes>1000000)throw Error('Formato de arquivo criptografado não reconhecido.');
+   const chaveBase=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
+   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64bytes(arquivo.salt),iterations:arquivo.iteracoes,hash:'SHA-256'},chaveBase,{name:'AES-GCM',length:256},false,['decrypt']);
+   let texto;
+   try{
+     const claro=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64bytes(arquivo.iv)},chave,b64bytes(arquivo.conteudo));
+     texto=new TextDecoder('utf-8',{fatal:true}).decode(claro);
+   }catch(_){throw Error('Senha incorreta ou arquivo danificado.');}
+   let dados;
+   try{dados=JSON.parse(texto);}catch(_){throw Error('Arquivo descriptografado, mas seu conteúdo não está no formato JSON esperado pelo portal.');}
+   return dados;
+ }
+ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const codigo=$('codigo').value.trim().replace(/\.enc\.json$/i,''),senha=$('senha').value;if(!codigo||!senha){status('Preencha o código e a senha.',true);return}const btn=$('loginBtn');btn.disabled=true;status('Verificando acesso...');try{
+   const dados=await abrirArquivoCriptografado(codigo,senha);
+   showPortal(dados);$('senha').value='';status('');
+ }catch(err){status(err?.message||'Não foi possível acessar o portal.',true)}finally{btn.disabled=false}});
  $('toggleSenha').addEventListener('click',()=>{const input=$('senha'),button=$('toggleSenha');const visible=input.type==='password';input.type=visible?'text':'password';button.textContent=visible?'Ocultar':'Mostrar';button.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');button.setAttribute('aria-pressed',String(visible));});
  $('demoBtn').addEventListener('click',()=>{showPortal(demo);status('')});$('logoutBtn').addEventListener('click',logout);$('printBtn').addEventListener('click',()=>window.print());
 })();
