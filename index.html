@@ -30,14 +30,33 @@
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const set=(id,value)=>$(id).textContent=String(value??'');
 const status=(msg,error=false)=>{const e=$('status');e.textContent=msg;e.className='message'+(error?' error':'');e.hidden=!msg};
-function showPortal(data){if(!data||typeof data!=='object'||!Array.isArray(data.lancamentos))throw Error('Formato de dados inválido.');
- for(const k of ['nome','imovel','ano','contrato','atualizacao','observacoes'])set(k,data[k]||'Não informado');
- const items=data.lancamentos;let totals={aluguel:0,condominio:0,iptu:0};let p=0;
- for(const entry of items){if(!entry||typeof entry!=='object')continue;const tipo=String(entry.tipo||'').toLowerCase();const valor=Number(entry.valor);if((tipo in totals)&&Number.isFinite(valor)&&valor>=0&&String(entry.status||'').toLowerCase()==='pago')totals[tipo]+=valor;if(String(entry.status||'').toLowerCase()==='em aberto')p++}
- for(const tipo of Object.keys(totals))set('total-'+tipo,money(totals[tipo]));set('total-geral',money(Object.values(totals).reduce((a,b)=>a+b,0)));set('pendencias',p);
- const headings={aluguel:'Aluguéis',condominio:'Condomínio',iptu:'IPTU'};
- for(const [tipo,title] of Object.entries(headings)){const target=$('secao-'+tipo);target.replaceChildren();const h=document.createElement('h2');h.textContent=title;target.append(h);const table=document.createElement('table');const thead=document.createElement('thead');const hr=document.createElement('tr');for(const label of ['Referência','Vencimento','Valor','Situação']){const c=document.createElement('th');c.textContent=label;hr.append(c)}thead.append(hr);table.append(thead);const tb=document.createElement('tbody');const list=items.filter(i=>i&&String(i.tipo||'').toLowerCase()===tipo);for(const item of list){const row=document.createElement('tr');for(const v of [item.referencia,item.vencimento,money(item.valor),item.status]){const c=document.createElement('td');c.textContent=String(v??'');row.append(c)}tb.append(row)}if(!list.length){const row=document.createElement('tr');const c=document.createElement('td');c.colSpan=4;c.textContent='Nenhum lançamento cadastrado.';row.append(c);tb.append(row)}table.append(tb);target.append(table)}
- $('portal').hidden=false;$('loginPanel').hidden=true;$('topActions').hidden=false;}
+function showPortal(data){
+ if(!data||typeof data!=='object'||!['aluguel','condominio','iptu'].some(k=>Array.isArray(data[k])))throw Error('Formato de dados inválido: demonstrativos ausentes.');
+ for(const k of ['nome','imovel','ano','contrato','observacoes'])set(k,data[k]??'Não informado');
+ set('atualizacao',data.ultimaAtualizacao??data.atualizacao??'Não informado');
+ const tipos=['aluguel','condominio','iptu'];
+ const listas=Object.fromEntries(tipos.map(k=>[k,Array.isArray(data[k])?data[k]:[]]));
+ const pago=i=>String(i?.status||'').toLowerCase()==='pago';
+ const numero=v=>Number.isFinite(Number(v))?Number(v):0;
+ const soma=(lista,ir=false)=>lista.filter(pago).reduce((t,i)=>t+numero(i.valor)-(ir?numero(i.irFonte):0),0);
+ let total=0,pendencias=0;
+ for(const tipo of tipos){const lista=listas[tipo];const subtotal=soma(lista,tipo==='aluguel');total+=subtotal;pendencias+=lista.filter(i=>!pago(i)).length;set('total-'+tipo,money(subtotal));}
+ set('total-geral',money(total));set('pendencias',pendencias);
+ const headings={aluguel:'Pagamento de aluguel',condominio:'Pagamento de condomínio',iptu:'Pagamento de IPTU'};
+ for(const tipo of tipos){
+  const target=$('secao-'+tipo);target.replaceChildren();
+  const h=document.createElement('h2');h.textContent=headings[tipo];target.append(h);
+  const table=document.createElement('table'),thead=document.createElement('thead'),hr=document.createElement('tr');
+  const ir=tipo==='aluguel';
+  for(const label of [tipo==='iptu'?'Parcela':'Mês','Valor',...(ir?['IR na Fonte']:[]),'Vencimento','Pagamento','Situação']){const th=document.createElement('th');th.textContent=label;hr.append(th)}
+  thead.append(hr);table.append(thead);
+  const tb=document.createElement('tbody'),lista=listas[tipo];
+  for(const item of lista){const tr=document.createElement('tr');for(const v of [item.referencia,money(item.valor),...(ir?[money(item.irFonte)]:[]),item.vencimento,item.dataPagamento,item.status]){const td=document.createElement('td');td.textContent=String(v??'-');tr.append(td)}tb.append(tr)}
+  if(!lista.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=ir?6:5;td.textContent='Nenhum lançamento cadastrado.';tr.append(td);tb.append(tr)}
+  table.append(tb);target.append(table);
+ }
+ $('portal').hidden=false;$('loginPanel').hidden=true;$('topActions').hidden=false;
+}
  function logout(){ $('loginForm').reset();$('senha').type='password';$('toggleSenha').textContent='Mostrar';$('toggleSenha').setAttribute('aria-label','Mostrar senha');$('toggleSenha').setAttribute('aria-pressed','false');$('portal').hidden=true;$('loginPanel').hidden=false;$('topActions').hidden=true;status('');$('codigo').focus();}
  // Arquivos protegidos na pasta dados/.
  const b64bytes=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0));
