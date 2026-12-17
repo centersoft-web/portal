@@ -16,8 +16,8 @@
 <h2 id="loginTitle">Acesse seus dados</h2><p>Informe seu código de inquilino e sua senha para consultar aluguéis, condomínio, IPTU e pendências.</p>
 <form id="loginForm"><label class="field" for="codigo">Código do inquilino</label><input id="codigo" name="codigo" autocomplete="username" maxlength="80" required placeholder="Digite seu código">
 <label class="field" for="senha">Senha</label><div class="password-row"><input id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button id="toggleSenha" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha">Mostrar</button></div>
-<div class="actions"><button class="btn" id="loginBtn" type="submit">Entrar no portal</button><button class="btn secondary" id="demoBtn" type="button">Ver demonstração</button></div></form>
-<div id="status" class="message" role="status" aria-live="polite" hidden></div><p style="font-size:.82rem">Demonstração com dados fictícios. Para acesso real, informe o código do arquivo e a senha recebida do administrador.</p>
+<div class="actions"><button class="btn" id="loginBtn" type="submit">Entrar no portal</button></div></form>
+<div id="status" class="message" role="status" aria-live="polite" hidden></div><p style="font-size:.82rem">Informe o código do inquilino e sua senha para consultar seus dados.</p>
 </section>
 <div id="portal" hidden>
 <section class="panel profile"><div><p class="eyebrow">Inquilino</p><h2 id="nome"></h2><p class="muted" id="imovel"></p></div><dl class="meta"><div><dt>Ano</dt><dd id="ano"></dd></div><div><dt>Contrato</dt><dd id="contrato"></dd></div><div><dt>Atualização</dt><dd id="atualizacao"></dd></div></dl></section>
@@ -30,7 +30,6 @@
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const set=(id,value)=>$(id).textContent=String(value??'');
 const status=(msg,error=false)=>{const e=$('status');e.textContent=msg;e.className='message'+(error?' error':'');e.hidden=!msg};
-const demo={nome:'Inquilino de exemplo',imovel:'Imóvel demonstrativo',ano:2026,contrato:'EXEMPLO-001',atualizacao:'01/12/2026',observacoes:'Dados fictícios para demonstração, não representam pagamentos reais.',lancamentos:[{tipo:'aluguel',referencia:'Novembro/2026',vencimento:'10/11/2026',valor:1800,status:'Pago'},{tipo:'aluguel',referencia:'Dezembro/2026',vencimento:'10/12/2026',valor:1800,status:'Em aberto'},{tipo:'condominio',referencia:'Novembro/2026',vencimento:'10/11/2026',valor:420,status:'Pago'},{tipo:'iptu',referencia:'2026',vencimento:'15/11/2026',valor:250,status:'Pago'}]};
 function showPortal(data){if(!data||typeof data!=='object'||!Array.isArray(data.lancamentos))throw Error('Formato de dados inválido.');
  for(const k of ['nome','imovel','ano','contrato','atualizacao','observacoes'])set(k,data[k]||'Não informado');
  const items=data.lancamentos;let totals={aluguel:0,condominio:0,iptu:0};let p=0;
@@ -40,11 +39,11 @@ function showPortal(data){if(!data||typeof data!=='object'||!Array.isArray(data.
  for(const [tipo,title] of Object.entries(headings)){const target=$('secao-'+tipo);target.replaceChildren();const h=document.createElement('h2');h.textContent=title;target.append(h);const table=document.createElement('table');const thead=document.createElement('thead');const hr=document.createElement('tr');for(const label of ['Referência','Vencimento','Valor','Situação']){const c=document.createElement('th');c.textContent=label;hr.append(c)}thead.append(hr);table.append(thead);const tb=document.createElement('tbody');const list=items.filter(i=>i&&String(i.tipo||'').toLowerCase()===tipo);for(const item of list){const row=document.createElement('tr');for(const v of [item.referencia,item.vencimento,money(item.valor),item.status]){const c=document.createElement('td');c.textContent=String(v??'');row.append(c)}tb.append(row)}if(!list.length){const row=document.createElement('tr');const c=document.createElement('td');c.colSpan=4;c.textContent='Nenhum lançamento cadastrado.';row.append(c);tb.append(row)}table.append(tb);target.append(table)}
  $('portal').hidden=false;$('loginPanel').hidden=true;$('topActions').hidden=false;}
  function logout(){ $('loginForm').reset();$('senha').type='password';$('toggleSenha').textContent='Mostrar';$('toggleSenha').setAttribute('aria-label','Mostrar senha');$('toggleSenha').setAttribute('aria-pressed','false');$('portal').hidden=true;$('loginPanel').hidden=false;$('topActions').hidden=true;status('');$('codigo').focus();}
- // O arquivo <codigo>.enc.json deve estar na mesma pasta deste index.html.
+ // O arquivo <codigo>.enc.json deve estar na pasta dados/ do portal.
  const b64bytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
  async function abrirArquivoCriptografado(codigo,senha){
    if(!/^[a-zA-Z0-9_-]{1,80}$/.test(codigo))throw Error('Código inválido. Informe apenas o nome do arquivo, sem .enc.json.');
-   const caminho='./'+encodeURIComponent(codigo)+'.enc.json';
+   const caminho='./dados/'+encodeURIComponent(codigo)+'.enc.json';
    const resposta=await fetch(caminho,{cache:'no-store'});
    if(!resposta.ok)throw Error(resposta.status===404?'Arquivo do inquilino não encontrado.':'Não foi possível carregar o arquivo do inquilino.');
    const arquivo=await resposta.json();
@@ -65,7 +64,7 @@ function showPortal(data){if(!data||typeof data!=='object'||!Array.isArray(data.
    showPortal(dados);$('senha').value='';status('');
  }catch(err){status(err?.message||'Não foi possível acessar o portal.',true)}finally{btn.disabled=false}});
  $('toggleSenha').addEventListener('click',()=>{const input=$('senha'),button=$('toggleSenha');const visible=input.type==='password';input.type=visible?'text':'password';button.textContent=visible?'Ocultar':'Mostrar';button.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');button.setAttribute('aria-pressed',String(visible));});
- $('demoBtn').addEventListener('click',()=>{showPortal(demo);status('')});$('logoutBtn').addEventListener('click',logout);$('printBtn').addEventListener('click',()=>window.print());
+ $('logoutBtn').addEventListener('click',logout);$('printBtn').addEventListener('click',()=>window.print());
 })();
 </script>
 </body></html>
