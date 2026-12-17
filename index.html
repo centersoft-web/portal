@@ -14,8 +14,8 @@
 <main class="wrap">
 <section id="loginPanel" class="panel login" aria-labelledby="loginTitle">
 <h2 id="loginTitle">Acesse seus dados</h2><p>Informe seu código de inquilino e sua senha para consultar aluguéis, condomínio, IPTU e pendências.</p>
-<form id="loginForm"><label class="field" for="codigo">Código do inquilino</label><input id="codigo" name="codigo" autocomplete="username" maxlength="80" required placeholder="Digite seu código">
-<label class="field" for="senha">Senha</label><div class="password-row"><input id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Digite sua senha"><button id="toggleSenha" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha">Mostrar</button></div>
+<form id="loginForm"><label class="field" for="codigo">Código do inquilino</label><input id="codigo" name="codigo" autocomplete="off" maxlength="80" required value="">
+<label class="field" for="senha">Senha</label><div class="password-row"><input id="senha" name="senha" type="password" autocomplete="off" required value=""><button id="toggleSenha" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha">Mostrar</button></div>
 <div class="actions"><button class="btn" id="loginBtn" type="submit">Entrar no portal</button></div></form>
 <div id="status" class="message" role="status" aria-live="polite" hidden></div><p style="font-size:.82rem">Informe o código do inquilino e sua senha para consultar seus dados.</p>
 </section>
